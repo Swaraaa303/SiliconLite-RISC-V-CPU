@@ -1,0 +1,109 @@
+========================================
+SILICONLITE RISC-V CPU
+FINAL VERIFICATION & SYNTHESIS RESULTS
+========================================
+
+Architecture:
+5-stage pipelined RISC-V CPU
+
+========================================
+FUNCTIONAL VERIFICATION
+========================================
+
+ALU operations: PASS
+Register file: PASS
+Forwarding: PASS
+Load-use hazard detection: PASS
+Stall/bubble insertion: PASS
+Load/store operations: PASS
+Branch instructions: PASS
+Pipeline flush: PASS
+Hazard unit tests: PASS
+Full CPU functional test: PASS
+
+========================================
+RANDOMIZED VERIFICATION
+========================================
+
+Randomized instruction test: PASS
+
+Instruction coverage:
+ADDI: 8
+ADD : 3
+SUB : 8
+AND : 7
+OR  : 6
+
+Tested instruction categories: 5/5
+Instruction coverage: 100%
+
+========================================
+SYNTHESIS
+========================================
+
+Tool:
+Yosys 0.33
+
+Clean flattened synthesis:
+Cells       : 429
+Wires       : 323
+Wire bits   : 3496
+Memories    : 3
+Memory bits : 17408
+
+Important synthesized cells:
+ADD         : 3
+SUB         : 1
+MUX         : 30
+EQ          : 27
+XOR         : 1
+SDFF        : 25
+SDFFE       : 3
+
+Structural check:
+0 problems
+
+========================================
+TIMING ANALYSIS
+========================================
+
+Technology-dependent timing was not characterized.
+
+Reason:
+No target standard-cell library (.lib) and no STA/OpenROAD
+environment were available.
+
+Critical-path candidate:
+Forwarding MUX -> ALU -> zero detection ->
+branch decision -> PC update
+
+Secondary candidate:
+Forwarding MUX -> ALU -> EX/MEM pipeline register
+
+Therefore, no unsupported maximum-frequency or delay value
+is reported.
+
+========================================
+MEMORY
+========================================
+
+Instruction memory: present in RTL
+Data memory: present in RTL
+
+Memory abstraction/black-box synthesis was also evaluated
+during the synthesis flow.
+
+========================================
+FINAL STATUS
+========================================
+
+Functional verification: PASS
+Randomized verification: PASS
+Instruction coverage: 100%
+Structural synthesis: PASS
+Clean flattened synthesis: 429 cells
+
+Project RTL is functionally verified and synthesized
+successfully with the available tool environment.
+
+========================================

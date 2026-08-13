@@ -1,0 +1,1149 @@
+
+ /----------------------------------------------------------------------------\
+ |                                                                            |
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |                                                                            |
+ |  Copyright (C) 2012 - 2020  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |                                                                            |
+ |  Permission to use, copy, modify, and/or distribute this software for any  |
+ |  purpose with or without fee is hereby granted, provided that the above    |
+ |  copyright notice and this permission notice appear in all copies.         |
+ |                                                                            |
+ |  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES  |
+ |  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF          |
+ |  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR   |
+ |  ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES    |
+ |  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN     |
+ |  ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF   |
+ |  OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.            |
+ |                                                                            |
+ \----------------------------------------------------------------------------/
+
+ Yosys 0.33 (git sha1 2584903a060)
+
+
+-- Running command `read_verilog -sv rtl/riscv_core.sv rtl/alu.sv rtl/regfile.sv rtl/control_unit.sv rtl/imm_gen.sv rtl/pc.sv rtl/memory.sv rtl/if_stage.sv rtl/id_stage.sv rtl/ex_stage.sv rtl/mem_stage.sv rtl/wb_stage.sv rtl/hazard_unit.sv rtl/pipeline_registers.sv; hierarchy -top riscv_core; flatten; proc; opt; check; stat' --
+
+1. Executing Verilog-2005 frontend: rtl/riscv_core.sv
+Parsing SystemVerilog input from `rtl/riscv_core.sv' to AST representation.
+Generating RTLIL representation for module `\riscv_core'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: rtl/alu.sv
+Parsing SystemVerilog input from `rtl/alu.sv' to AST representation.
+Generating RTLIL representation for module `\alu'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: rtl/regfile.sv
+Parsing SystemVerilog input from `rtl/regfile.sv' to AST representation.
+Generating RTLIL representation for module `\regfile'.
+Successfully finished Verilog frontend.
+
+4. Executing Verilog-2005 frontend: rtl/control_unit.sv
+Parsing SystemVerilog input from `rtl/control_unit.sv' to AST representation.
+Generating RTLIL representation for module `\control_unit'.
+Successfully finished Verilog frontend.
+
+5. Executing Verilog-2005 frontend: rtl/imm_gen.sv
+Parsing SystemVerilog input from `rtl/imm_gen.sv' to AST representation.
+Generating RTLIL representation for module `\imm_gen'.
+Successfully finished Verilog frontend.
+
+6. Executing Verilog-2005 frontend: rtl/pc.sv
+Parsing SystemVerilog input from `rtl/pc.sv' to AST representation.
+Generating RTLIL representation for module `\program_counter'.
+Generating RTLIL representation for module `\next_pc_logic'.
+Successfully finished Verilog frontend.
+
+7. Executing Verilog-2005 frontend: rtl/memory.sv
+Parsing SystemVerilog input from `rtl/memory.sv' to AST representation.
+Generating RTLIL representation for module `\instr_mem'.
+Generating RTLIL representation for module `\data_mem'.
+Successfully finished Verilog frontend.
+
+8. Executing Verilog-2005 frontend: rtl/if_stage.sv
+Parsing SystemVerilog input from `rtl/if_stage.sv' to AST representation.
+Generating RTLIL representation for module `\if_stage'.
+Successfully finished Verilog frontend.
+
+9. Executing Verilog-2005 frontend: rtl/id_stage.sv
+Parsing SystemVerilog input from `rtl/id_stage.sv' to AST representation.
+Generating RTLIL representation for module `\id_stage'.
+Successfully finished Verilog frontend.
+
+10. Executing Verilog-2005 frontend: rtl/ex_stage.sv
+Parsing SystemVerilog input from `rtl/ex_stage.sv' to AST representation.
+Generating RTLIL representation for module `\ex_stage'.
+Successfully finished Verilog frontend.
+
+11. Executing Verilog-2005 frontend: rtl/mem_stage.sv
+Parsing SystemVerilog input from `rtl/mem_stage.sv' to AST representation.
+Generating RTLIL representation for module `\mem_stage'.
+Successfully finished Verilog frontend.
+
+12. Executing Verilog-2005 frontend: rtl/wb_stage.sv
+Parsing SystemVerilog input from `rtl/wb_stage.sv' to AST representation.
+Generating RTLIL representation for module `\wb_stage'.
+Successfully finished Verilog frontend.
+
+13. Executing Verilog-2005 frontend: rtl/hazard_unit.sv
+Parsing SystemVerilog input from `rtl/hazard_unit.sv' to AST representation.
+Generating RTLIL representation for module `\hazard_unit'.
+Successfully finished Verilog frontend.
+
+14. Executing Verilog-2005 frontend: rtl/pipeline_registers.sv
+Parsing SystemVerilog input from `rtl/pipeline_registers.sv' to AST representation.
+Generating RTLIL representation for module `\pipeline_registers'.
+Successfully finished Verilog frontend.
+
+15. Executing HIERARCHY pass (managing design hierarchy).
+
+15.1. Analyzing design hierarchy..
+Top module:  \riscv_core
+Used module:     \pipeline_registers
+Used module:     \wb_stage
+Used module:     \mem_stage
+Used module:         \data_mem
+Used module:     \ex_stage
+Used module:         \alu
+Used module:     \hazard_unit
+Used module:     \id_stage
+Used module:         \control_unit
+Used module:         \imm_gen
+Used module:         \regfile
+Used module:     \if_stage
+Used module:         \next_pc_logic
+Used module:         \instr_mem
+Used module:         \program_counter
+
+15.2. Analyzing design hierarchy..
+Top module:  \riscv_core
+Used module:     \pipeline_registers
+Used module:     \wb_stage
+Used module:     \mem_stage
+Used module:         \data_mem
+Used module:     \ex_stage
+Used module:         \alu
+Used module:     \hazard_unit
+Used module:     \id_stage
+Used module:         \control_unit
+Used module:         \imm_gen
+Used module:         \regfile
+Used module:     \if_stage
+Used module:         \next_pc_logic
+Used module:         \instr_mem
+Used module:         \program_counter
+Removed 0 unused modules.
+
+16. Executing FLATTEN pass (flatten design).
+Deleting now unused module pipeline_registers.
+Deleting now unused module hazard_unit.
+Deleting now unused module wb_stage.
+Deleting now unused module mem_stage.
+Deleting now unused module ex_stage.
+Deleting now unused module id_stage.
+Deleting now unused module if_stage.
+Deleting now unused module data_mem.
+Deleting now unused module instr_mem.
+Deleting now unused module next_pc_logic.
+Deleting now unused module program_counter.
+Deleting now unused module imm_gen.
+Deleting now unused module control_unit.
+Deleting now unused module regfile.
+Deleting now unused module alu.
+<suppressed ~15 debug messages>
+
+17. Executing PROC pass (convert processes to netlists).
+
+17.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+17.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 3 switch rules as full_case in process $flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959 in module riscv_core.
+Marked 1 switch rules as full_case in process $flatten\wb_unit.$proc$rtl/wb_stage.sv:0$935 in module riscv_core.
+Marked 1 switch rules as full_case in process $flatten\mem_unit.\dmem.$proc$rtl/memory.sv:35$919 in module riscv_core.
+Marked 2 switch rules as full_case in process $flatten\ex_unit.$proc$rtl/ex_stage.sv:0$927 in module riscv_core.
+Marked 3 switch rules as full_case in process $flatten\ex_unit.$proc$rtl/ex_stage.sv:0$930 in module riscv_core.
+Marked 1 switch rules as full_case in process $flatten\ex_unit.\alu_unit.$proc$rtl/alu.sv:0$1 in module riscv_core.
+Marked 5 switch rules as full_case in process $flatten\hazard.$proc$rtl/hazard_unit.sv:0$936 in module riscv_core.
+Marked 2 switch rules as full_case in process $flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44 in module riscv_core.
+Marked 1 switch rules as full_case in process $flatten\id_unit.\immediate_generator.$proc$rtl/imm_gen.sv:0$139 in module riscv_core.
+Marked 4 switch rules as full_case in process $flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136 in module riscv_core.
+Marked 1 switch rules as full_case in process $flatten\if_unit.$proc$rtl/if_stage.sv:0$926 in module riscv_core.
+Marked 1 switch rules as full_case in process $flatten\if_unit.\pc_unit.$proc$rtl/pc.sv:8$140 in module riscv_core.
+Marked 1 switch rules as full_case in process $flatten\if_unit.\npc_unit.$proc$rtl/pc.sv:0$141 in module riscv_core.
+Removed a total of 0 dead cases.
+
+17.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 28 redundant assignments.
+Promoted 315 assignments to connections.
+
+17.4. Executing PROC_INIT pass (extract init attributes).
+
+17.5. Executing PROC_ARST pass (detect async resets in processes).
+
+17.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~27 debug messages>
+
+17.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+     1/29: $flatten\pipe.$0\wb_mem_to_reg[0:0]
+     2/29: $flatten\pipe.$0\wb_reg_write[0:0]
+     3/29: $flatten\pipe.$0\wb_rd[4:0]
+     4/29: $flatten\pipe.$0\wb_alu_result[31:0]
+     5/29: $flatten\pipe.$0\wb_read_data[31:0]
+     6/29: $flatten\pipe.$0\mem_mem_to_reg[0:0]
+     7/29: $flatten\pipe.$0\mem_mem_write[0:0]
+     8/29: $flatten\pipe.$0\mem_mem_read[0:0]
+     9/29: $flatten\pipe.$0\mem_reg_write[0:0]
+    10/29: $flatten\pipe.$0\mem_rd[4:0]
+    11/29: $flatten\pipe.$0\mem_store_data[31:0]
+    12/29: $flatten\pipe.$0\mem_alu_result[31:0]
+    13/29: $flatten\pipe.$0\ex_branch_ne[0:0]
+    14/29: $flatten\pipe.$0\ex_branch[0:0]
+    15/29: $flatten\pipe.$0\ex_mem_to_reg[0:0]
+    16/29: $flatten\pipe.$0\ex_mem_write[0:0]
+    17/29: $flatten\pipe.$0\ex_mem_read[0:0]
+    18/29: $flatten\pipe.$0\ex_reg_write[0:0]
+    19/29: $flatten\pipe.$0\ex_alu_src[0:0]
+    20/29: $flatten\pipe.$0\ex_alu_ctrl[3:0]
+    21/29: $flatten\pipe.$0\ex_pc[31:0]
+    22/29: $flatten\pipe.$0\ex_rd[4:0]
+    23/29: $flatten\pipe.$0\ex_rs2[4:0]
+    24/29: $flatten\pipe.$0\ex_rs1[4:0]
+    25/29: $flatten\pipe.$0\ex_imm[31:0]
+    26/29: $flatten\pipe.$0\ex_rs2_data[31:0]
+    27/29: $flatten\pipe.$0\ex_rs1_data[31:0]
+    28/29: $flatten\pipe.$0\id_instr[31:0]
+    29/29: $flatten\pipe.$0\id_pc[31:0]
+Creating decoders for process `\riscv_core.$flatten\wb_unit.$proc$rtl/wb_stage.sv:0$935'.
+     1/1: $flatten\wb_unit.$1\wb_data[31:0]
+Creating decoders for process `\riscv_core.$flatten\mem_unit.\dmem.$proc$rtl/memory.sv:35$919'.
+     1/3: $flatten\mem_unit.\dmem.$1$memwr$\mem$rtl/memory.sv:37$916_EN[31:0]$925
+     2/3: $flatten\mem_unit.\dmem.$1$memwr$\mem$rtl/memory.sv:37$916_DATA[31:0]$924
+     3/3: $flatten\mem_unit.\dmem.$1$memwr$\mem$rtl/memory.sv:37$916_ADDR[7:0]$923
+Creating decoders for process `\riscv_core.$flatten\ex_unit.$proc$rtl/ex_stage.sv:0$927'.
+     1/2: $flatten\ex_unit.$1\operand_b_reg[31:0]
+     2/2: $flatten\ex_unit.$1\operand_a[31:0]
+Creating decoders for process `\riscv_core.$flatten\ex_unit.$proc$rtl/ex_stage.sv:0$930'.
+     1/3: $flatten\ex_unit.$3\branch_taken[0:0]
+     2/3: $flatten\ex_unit.$2\branch_taken[0:0]
+     3/3: $flatten\ex_unit.$1\branch_taken[0:0]
+Creating decoders for process `\riscv_core.$flatten\ex_unit.\alu_unit.$proc$rtl/alu.sv:0$1'.
+     1/1: $flatten\ex_unit.\alu_unit.$1\result[31:0]
+Creating decoders for process `\riscv_core.$flatten\hazard.$proc$rtl/hazard_unit.sv:0$936'.
+     1/5: $flatten\hazard.$1\stall[0:0]
+     2/5: $flatten\hazard.$2\forward_b[1:0]
+     3/5: $flatten\hazard.$1\forward_b[1:0]
+     4/5: $flatten\hazard.$2\forward_a[1:0]
+     5/5: $flatten\hazard.$1\forward_a[1:0]
+Creating decoders for process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+     1/39: $flatten\id_unit.\regfile_inst.$2$memwr$\regs$rtl/regfile.sv:22$43_EN[31:0]$119
+     2/39: $flatten\id_unit.\regfile_inst.$2$memwr$\regs$rtl/regfile.sv:22$43_DATA[31:0]$118
+     3/39: $flatten\id_unit.\regfile_inst.$2$memwr$\regs$rtl/regfile.sv:22$43_ADDR[4:0]$117
+     4/39: $flatten\id_unit.\regfile_inst.$1\i[31:0]
+     5/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$42_EN[31:0]$111
+     6/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$41_EN[31:0]$110
+     7/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$40_EN[31:0]$109
+     8/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$39_EN[31:0]$108
+     9/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$38_EN[31:0]$107
+    10/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$37_EN[31:0]$106
+    11/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$36_EN[31:0]$105
+    12/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$35_EN[31:0]$104
+    13/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$34_EN[31:0]$103
+    14/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$33_EN[31:0]$102
+    15/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$32_EN[31:0]$101
+    16/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$31_EN[31:0]$100
+    17/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$30_EN[31:0]$99
+    18/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$29_EN[31:0]$98
+    19/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$28_EN[31:0]$97
+    20/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$27_EN[31:0]$96
+    21/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$26_EN[31:0]$95
+    22/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$25_EN[31:0]$94
+    23/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$24_EN[31:0]$93
+    24/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$23_EN[31:0]$92
+    25/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$22_EN[31:0]$91
+    26/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$21_EN[31:0]$90
+    27/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$20_EN[31:0]$89
+    28/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$19_EN[31:0]$88
+    29/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$18_EN[31:0]$87
+    30/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$17_EN[31:0]$86
+    31/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$16_EN[31:0]$85
+    32/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$15_EN[31:0]$84
+    33/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$14_EN[31:0]$83
+    34/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$13_EN[31:0]$82
+    35/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$12_EN[31:0]$81
+    36/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:19$11_EN[31:0]$80
+    37/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:22$43_EN[31:0]$114
+    38/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:22$43_DATA[31:0]$113
+    39/39: $flatten\id_unit.\regfile_inst.$1$memwr$\regs$rtl/regfile.sv:22$43_ADDR[4:0]$112
+Creating decoders for process `\riscv_core.$flatten\id_unit.\immediate_generator.$proc$rtl/imm_gen.sv:0$139'.
+     1/1: $flatten\id_unit.\immediate_generator.$1\imm[31:0]
+Creating decoders for process `\riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+     1/13: $flatten\id_unit.\control.$3\branch_ne[0:0]
+     2/13: $flatten\id_unit.\control.$3\branch[0:0]
+     3/13: $flatten\id_unit.\control.$2\branch_ne[0:0]
+     4/13: $flatten\id_unit.\control.$2\branch[0:0]
+     5/13: $flatten\id_unit.\control.$2\alu_ctrl[3:0]
+     6/13: $flatten\id_unit.\control.$1\alu_ctrl[3:0]
+     7/13: $flatten\id_unit.\control.$1\reg_write[0:0]
+     8/13: $flatten\id_unit.\control.$1\branch_ne[0:0]
+     9/13: $flatten\id_unit.\control.$1\branch[0:0]
+    10/13: $flatten\id_unit.\control.$1\mem_to_reg[0:0]
+    11/13: $flatten\id_unit.\control.$1\mem_write[0:0]
+    12/13: $flatten\id_unit.\control.$1\mem_read[0:0]
+    13/13: $flatten\id_unit.\control.$1\alu_src[0:0]
+Creating decoders for process `\riscv_core.$flatten\if_unit.$proc$rtl/if_stage.sv:0$926'.
+     1/1: $flatten\if_unit.$1\pc_next[31:0]
+Creating decoders for process `\riscv_core.$flatten\if_unit.\pc_unit.$proc$rtl/pc.sv:8$140'.
+     1/1: $flatten\if_unit.\pc_unit.$0\pc[31:0]
+Creating decoders for process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+Creating decoders for process `\riscv_core.$flatten\if_unit.\npc_unit.$proc$rtl/pc.sv:0$141'.
+     1/1: $flatten\if_unit.\npc_unit.$1\next_pc[31:0]
+
+17.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\riscv_core.\wb_unit.wb_data' from process `\riscv_core.$flatten\wb_unit.$proc$rtl/wb_stage.sv:0$935'.
+No latch inferred for signal `\riscv_core.\ex_unit.operand_a' from process `\riscv_core.$flatten\ex_unit.$proc$rtl/ex_stage.sv:0$927'.
+No latch inferred for signal `\riscv_core.\ex_unit.operand_b_reg' from process `\riscv_core.$flatten\ex_unit.$proc$rtl/ex_stage.sv:0$927'.
+No latch inferred for signal `\riscv_core.\ex_unit.branch_taken' from process `\riscv_core.$flatten\ex_unit.$proc$rtl/ex_stage.sv:0$930'.
+No latch inferred for signal `\riscv_core.\ex_unit.alu_unit.result' from process `\riscv_core.$flatten\ex_unit.\alu_unit.$proc$rtl/alu.sv:0$1'.
+No latch inferred for signal `\riscv_core.\hazard.stall' from process `\riscv_core.$flatten\hazard.$proc$rtl/hazard_unit.sv:0$936'.
+No latch inferred for signal `\riscv_core.\hazard.forward_a' from process `\riscv_core.$flatten\hazard.$proc$rtl/hazard_unit.sv:0$936'.
+No latch inferred for signal `\riscv_core.\hazard.forward_b' from process `\riscv_core.$flatten\hazard.$proc$rtl/hazard_unit.sv:0$936'.
+No latch inferred for signal `\riscv_core.\id_unit.immediate_generator.imm' from process `\riscv_core.$flatten\id_unit.\immediate_generator.$proc$rtl/imm_gen.sv:0$139'.
+No latch inferred for signal `\riscv_core.\id_unit.control.alu_ctrl' from process `\riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+No latch inferred for signal `\riscv_core.\id_unit.control.alu_src' from process `\riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+No latch inferred for signal `\riscv_core.\id_unit.control.reg_write' from process `\riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+No latch inferred for signal `\riscv_core.\id_unit.control.mem_read' from process `\riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+No latch inferred for signal `\riscv_core.\id_unit.control.mem_write' from process `\riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+No latch inferred for signal `\riscv_core.\id_unit.control.mem_to_reg' from process `\riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+No latch inferred for signal `\riscv_core.\id_unit.control.branch' from process `\riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+No latch inferred for signal `\riscv_core.\id_unit.control.branch_ne' from process `\riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+No latch inferred for signal `\riscv_core.\if_unit.pc_next' from process `\riscv_core.$flatten\if_unit.$proc$rtl/if_stage.sv:0$926'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$fordecl_block$143.i' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$145_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$146_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$147_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$148_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$149_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$150_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$151_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$152_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$153_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$154_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$155_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$156_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$157_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$158_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$159_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$160_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$161_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$162_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$163_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$164_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$165_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$166_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$167_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$168_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$169_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$170_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$171_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$172_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$173_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$174_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$175_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$176_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$177_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$178_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$179_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$180_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$181_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$182_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$183_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$184_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$185_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$186_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$187_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$188_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$189_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$190_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$191_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$192_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$193_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$194_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$195_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$196_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$197_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$198_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$199_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$200_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$201_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$202_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$203_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$204_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$205_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$206_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$207_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$208_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$209_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$210_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$211_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$212_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$213_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$214_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$215_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$216_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$217_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$218_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$219_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$220_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$221_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$222_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$223_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$224_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$225_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$226_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$227_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$228_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$229_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$230_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$231_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$232_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$233_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$234_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$235_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$236_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$237_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$238_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$239_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$240_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$241_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$242_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$243_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$244_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$245_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$246_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$247_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$248_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$249_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$250_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$251_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$252_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$253_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$254_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$255_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$256_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$257_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$258_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$259_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$260_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$261_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$262_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$263_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$264_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$265_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$266_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$267_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$268_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$269_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$270_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$271_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$272_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$273_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$274_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$275_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$276_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$277_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$278_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$279_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$280_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$281_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$282_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$283_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$284_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$285_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$286_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$287_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$288_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$289_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$290_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$291_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$292_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$293_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$294_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$295_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$296_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$297_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$298_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$299_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$300_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$301_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$302_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$303_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$304_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$305_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$306_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$307_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$308_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$309_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$310_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$311_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$312_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$313_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$314_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$315_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$316_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$317_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$318_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$319_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$320_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$321_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$322_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$323_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$324_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$325_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$326_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$327_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$328_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$329_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$330_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$331_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$332_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$333_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$334_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$335_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$336_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$337_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$338_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$339_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$340_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$341_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$342_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$343_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$344_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$345_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$346_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$347_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$348_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$349_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$350_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$351_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$352_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$353_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$354_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$355_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$356_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$357_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$358_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$359_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$360_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$361_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$362_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$363_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$364_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$365_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$366_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$367_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$368_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$369_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$370_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$371_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$372_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$373_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$374_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$375_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$376_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$377_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$378_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$379_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$380_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$381_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$382_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$383_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$384_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$385_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$386_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$387_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$388_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$389_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$390_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$391_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$392_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$393_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$394_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$395_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$396_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$397_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$398_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$399_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.$flatten\if_unit.\imem.$memwr$\mem$rtl/memory.sv:14$400_EN' from process `\riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+No latch inferred for signal `\riscv_core.\if_unit.npc_unit.next_pc' from process `\riscv_core.$flatten\if_unit.\npc_unit.$proc$rtl/pc.sv:0$141'.
+
+17.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\riscv_core.\pipe.id_pc' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1391' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.id_instr' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1392' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_rs1_data' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1393' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_rs2_data' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1394' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_imm' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1395' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_rs1' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1396' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_rs2' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1397' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_rd' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1398' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_pc' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1399' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_alu_ctrl' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1400' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_alu_src' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1401' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_reg_write' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1402' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_mem_read' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1403' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_mem_write' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1404' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_mem_to_reg' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1405' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_branch' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1406' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.ex_branch_ne' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1407' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.mem_rd' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1408' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.mem_reg_write' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1409' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.wb_rd' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1410' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.wb_reg_write' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1411' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.mem_alu_result' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1412' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.mem_store_data' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1413' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.mem_mem_read' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1414' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.mem_mem_write' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1415' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.mem_mem_to_reg' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1416' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.wb_read_data' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1417' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.wb_alu_result' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1418' with positive edge clock.
+Creating register for signal `\riscv_core.\pipe.wb_mem_to_reg' using process `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+  created $dff cell `$procdff$1419' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\mem_unit.\dmem.$memwr$\mem$rtl/memory.sv:37$916_ADDR' using process `\riscv_core.$flatten\mem_unit.\dmem.$proc$rtl/memory.sv:35$919'.
+  created $dff cell `$procdff$1420' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\mem_unit.\dmem.$memwr$\mem$rtl/memory.sv:37$916_DATA' using process `\riscv_core.$flatten\mem_unit.\dmem.$proc$rtl/memory.sv:35$919'.
+  created $dff cell `$procdff$1421' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\mem_unit.\dmem.$memwr$\mem$rtl/memory.sv:37$916_EN' using process `\riscv_core.$flatten\mem_unit.\dmem.$proc$rtl/memory.sv:35$919'.
+  created $dff cell `$procdff$1422' with positive edge clock.
+Creating register for signal `\riscv_core.\id_unit.regfile_inst.i' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1423' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$11_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1424' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$12_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1425' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$13_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1426' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$14_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1427' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$15_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1428' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$16_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1429' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$17_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1430' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$18_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1431' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$19_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1432' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$20_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1433' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$21_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1434' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$22_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1435' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$23_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1436' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$24_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1437' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$25_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1438' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$26_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1439' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$27_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1440' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$28_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1441' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$29_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1442' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$30_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1443' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$31_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1444' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$32_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1445' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$33_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1446' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$34_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1447' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$35_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1448' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$36_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1449' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$37_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1450' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$38_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1451' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$39_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1452' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$40_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1453' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$41_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1454' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:19$42_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1455' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:22$43_ADDR' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1456' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:22$43_DATA' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1457' with positive edge clock.
+Creating register for signal `\riscv_core.$flatten\id_unit.\regfile_inst.$memwr$\regs$rtl/regfile.sv:22$43_EN' using process `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+  created $dff cell `$procdff$1458' with positive edge clock.
+Creating register for signal `\riscv_core.\if_unit.pc_unit.pc' using process `\riscv_core.$flatten\if_unit.\pc_unit.$proc$rtl/pc.sv:8$140'.
+  created $dff cell `$procdff$1459' with positive edge clock.
+
+17.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+17.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 4 empty switches in `\riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+Removing empty process `riscv_core.$flatten\pipe.$proc$rtl/pipeline_registers.sv:82$959'.
+Found and cleaned up 1 empty switch in `\riscv_core.$flatten\wb_unit.$proc$rtl/wb_stage.sv:0$935'.
+Removing empty process `riscv_core.$flatten\wb_unit.$proc$rtl/wb_stage.sv:0$935'.
+Found and cleaned up 1 empty switch in `\riscv_core.$flatten\mem_unit.\dmem.$proc$rtl/memory.sv:35$919'.
+Removing empty process `riscv_core.$flatten\mem_unit.\dmem.$proc$rtl/memory.sv:35$919'.
+Found and cleaned up 2 empty switches in `\riscv_core.$flatten\ex_unit.$proc$rtl/ex_stage.sv:0$927'.
+Removing empty process `riscv_core.$flatten\ex_unit.$proc$rtl/ex_stage.sv:0$927'.
+Found and cleaned up 3 empty switches in `\riscv_core.$flatten\ex_unit.$proc$rtl/ex_stage.sv:0$930'.
+Removing empty process `riscv_core.$flatten\ex_unit.$proc$rtl/ex_stage.sv:0$930'.
+Found and cleaned up 1 empty switch in `\riscv_core.$flatten\ex_unit.\alu_unit.$proc$rtl/alu.sv:0$1'.
+Removing empty process `riscv_core.$flatten\ex_unit.\alu_unit.$proc$rtl/alu.sv:0$1'.
+Found and cleaned up 5 empty switches in `\riscv_core.$flatten\hazard.$proc$rtl/hazard_unit.sv:0$936'.
+Removing empty process `riscv_core.$flatten\hazard.$proc$rtl/hazard_unit.sv:0$936'.
+Found and cleaned up 2 empty switches in `\riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+Removing empty process `riscv_core.$flatten\id_unit.\regfile_inst.$proc$rtl/regfile.sv:16$44'.
+Found and cleaned up 1 empty switch in `\riscv_core.$flatten\id_unit.\immediate_generator.$proc$rtl/imm_gen.sv:0$139'.
+Removing empty process `riscv_core.$flatten\id_unit.\immediate_generator.$proc$rtl/imm_gen.sv:0$139'.
+Found and cleaned up 4 empty switches in `\riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+Removing empty process `riscv_core.$flatten\id_unit.\control.$proc$rtl/control_unit.sv:0$136'.
+Found and cleaned up 1 empty switch in `\riscv_core.$flatten\if_unit.$proc$rtl/if_stage.sv:0$926'.
+Removing empty process `riscv_core.$flatten\if_unit.$proc$rtl/if_stage.sv:0$926'.
+Found and cleaned up 1 empty switch in `\riscv_core.$flatten\if_unit.\pc_unit.$proc$rtl/pc.sv:8$140'.
+Removing empty process `riscv_core.$flatten\if_unit.\pc_unit.$proc$rtl/pc.sv:8$140'.
+Removing empty process `riscv_core.$flatten\if_unit.\imem.$proc$rtl/memory.sv:0$658'.
+Found and cleaned up 1 empty switch in `\riscv_core.$flatten\if_unit.\npc_unit.$proc$rtl/pc.sv:0$141'.
+Removing empty process `riscv_core.$flatten\if_unit.\npc_unit.$proc$rtl/pc.sv:0$141'.
+Cleaned up 27 empty switches.
+
+17.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module riscv_core.
+<suppressed ~15 debug messages>
+
+18. Executing OPT pass (performing simple optimizations).
+
+18.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module riscv_core.
+
+18.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\riscv_core'.
+<suppressed ~81 debug messages>
+Removed a total of 27 cells.
+
+18.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \riscv_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$1343.
+    dead port 2/2 on $mux $procmux$1330.
+    dead port 2/2 on $mux $procmux$1324.
+    dead port 2/2 on $mux $procmux$1318.
+    dead port 1/2 on $mux $procmux$1316.
+    dead port 2/2 on $mux $procmux$1309.
+    dead port 1/2 on $mux $procmux$1307.
+    dead port 1/2 on $mux $procmux$1187.
+    dead port 1/2 on $mux $procmux$1181.
+    dead port 1/2 on $mux $procmux$1175.
+    dead port 1/2 on $mux $procmux$1166.
+    dead port 1/2 on $mux $procmux$1157.
+    dead port 2/2 on $mux $procmux$1137.
+    dead port 2/2 on $mux $procmux$1131.
+    dead port 1/2 on $mux $procmux$1129.
+Removed 15 multiplexer ports.
+<suppressed ~78 debug messages>
+
+18.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \riscv_core.
+    New ctrl vector for $pmux cell $procmux$1378: $auto$opt_reduce.cc:134:opt_pmux$1495
+    New ctrl vector for $pmux cell $procmux$1352: $auto$opt_reduce.cc:134:opt_pmux$1497
+    Consolidated identical input bits for $mux cell $procmux$1286:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1286_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1286_Y [0]
+      New connections: $procmux$1286_Y [31:1] = { $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] $procmux$1286_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1283:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1283_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1283_Y [0]
+      New connections: $procmux$1283_Y [31:1] = { $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] $procmux$1283_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1280:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1280_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1280_Y [0]
+      New connections: $procmux$1280_Y [31:1] = { $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] $procmux$1280_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1277:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1277_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1277_Y [0]
+      New connections: $procmux$1277_Y [31:1] = { $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] $procmux$1277_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1274:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1274_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1274_Y [0]
+      New connections: $procmux$1274_Y [31:1] = { $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] $procmux$1274_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1271:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1271_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1271_Y [0]
+      New connections: $procmux$1271_Y [31:1] = { $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] $procmux$1271_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1268:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1268_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1268_Y [0]
+      New connections: $procmux$1268_Y [31:1] = { $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] $procmux$1268_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1265:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1265_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1265_Y [0]
+      New connections: $procmux$1265_Y [31:1] = { $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] $procmux$1265_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1262:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1262_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1262_Y [0]
+      New connections: $procmux$1262_Y [31:1] = { $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] $procmux$1262_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1259:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1259_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1259_Y [0]
+      New connections: $procmux$1259_Y [31:1] = { $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] $procmux$1259_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1256:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1256_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1256_Y [0]
+      New connections: $procmux$1256_Y [31:1] = { $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] $procmux$1256_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1253:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1253_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1253_Y [0]
+      New connections: $procmux$1253_Y [31:1] = { $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] $procmux$1253_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1250:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1250_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1250_Y [0]
+      New connections: $procmux$1250_Y [31:1] = { $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] $procmux$1250_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1247:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1247_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1247_Y [0]
+      New connections: $procmux$1247_Y [31:1] = { $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] $procmux$1247_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1244:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1244_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1244_Y [0]
+      New connections: $procmux$1244_Y [31:1] = { $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] $procmux$1244_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1241:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1241_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1241_Y [0]
+      New connections: $procmux$1241_Y [31:1] = { $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] $procmux$1241_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1238:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1238_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1238_Y [0]
+      New connections: $procmux$1238_Y [31:1] = { $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] $procmux$1238_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1235:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1235_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1235_Y [0]
+      New connections: $procmux$1235_Y [31:1] = { $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] $procmux$1235_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1232:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1232_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1232_Y [0]
+      New connections: $procmux$1232_Y [31:1] = { $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] $procmux$1232_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1229:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1229_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1229_Y [0]
+      New connections: $procmux$1229_Y [31:1] = { $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] $procmux$1229_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1226:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1226_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1226_Y [0]
+      New connections: $procmux$1226_Y [31:1] = { $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] $procmux$1226_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1223:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1223_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1223_Y [0]
+      New connections: $procmux$1223_Y [31:1] = { $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] $procmux$1223_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1220:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1220_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1220_Y [0]
+      New connections: $procmux$1220_Y [31:1] = { $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] $procmux$1220_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1217:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1217_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1217_Y [0]
+      New connections: $procmux$1217_Y [31:1] = { $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] $procmux$1217_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1214:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1214_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1214_Y [0]
+      New connections: $procmux$1214_Y [31:1] = { $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] $procmux$1214_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1211:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1211_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1211_Y [0]
+      New connections: $procmux$1211_Y [31:1] = { $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] $procmux$1211_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1208:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1208_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1208_Y [0]
+      New connections: $procmux$1208_Y [31:1] = { $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] $procmux$1208_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1205:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1205_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1205_Y [0]
+      New connections: $procmux$1205_Y [31:1] = { $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] $procmux$1205_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1202:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1202_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1202_Y [0]
+      New connections: $procmux$1202_Y [31:1] = { $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] $procmux$1202_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1199:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1199_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1199_Y [0]
+      New connections: $procmux$1199_Y [31:1] = { $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] $procmux$1199_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1196:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1196_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1196_Y [0]
+      New connections: $procmux$1196_Y [31:1] = { $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] $procmux$1196_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1193:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1193_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1193_Y [0]
+      New connections: $procmux$1193_Y [31:1] = { $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] $procmux$1193_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1172:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1172_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1172_Y [0]
+      New connections: $procmux$1172_Y [31:1] = { $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] $procmux$1172_Y [0] }
+    Consolidated identical input bits for $mux cell $procmux$1108:
+      Old ports: A=0, B=32'11111111111111111111111111111111, Y=$procmux$1108_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$1108_Y [0]
+      New connections: $procmux$1108_Y [31:1] = { $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] $procmux$1108_Y [0] }
+  Optimizing cells in module \riscv_core.
+    Consolidated identical input bits for $mux cell $procmux$1289:
+      Old ports: A=$flatten\id_unit.\regfile_inst.$2$memwr$\regs$rtl/regfile.sv:22$43_EN[31:0]$119, B=0, Y=$procmux$1289_Y
+      New ports: A=$procmux$1172_Y [0], B=1'0, Y=$procmux$1289_Y [0]
+      New connections: $procmux$1289_Y [31:1] = { $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] $procmux$1289_Y [0] }
+  Optimizing cells in module \riscv_core.
+Performed a total of 37 changes.
+
+18.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\riscv_core'.
+<suppressed ~207 debug messages>
+Removed a total of 69 cells.
+
+18.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1417 ($dff) from module riscv_core (D = $flatten\mem_unit.\dmem.$memrd$\mem$rtl/memory.sv:33$917_DATA, Q = \pipe.wb_read_data, rval = 0).
+Adding SRST signal on $procdff$1418 ($dff) from module riscv_core (D = \pipe.mem_alu_result, Q = \pipe.wb_alu_result, rval = 0).
+Adding SRST signal on $procdff$1419 ($dff) from module riscv_core (D = \pipe.mem_mem_to_reg, Q = \pipe.wb_mem_to_reg, rval = 1'0).
+Adding SRST signal on $procdff$1459 ($dff) from module riscv_core (D = \if_unit.pc_next, Q = \if_unit.pc_unit.pc, rval = 0).
+Adding EN signal on $procdff$1423 ($dff) from module riscv_core (D = 32, Q = \id_unit.regfile_inst.i).
+Adding SRST signal on $procdff$1391 ($dff) from module riscv_core (D = $procmux$1096_Y, Q = \pipe.id_pc, rval = 0).
+Adding EN signal on $auto$ff.cc:266:slice$1507 ($sdff) from module riscv_core (D = \if_unit.pc_unit.pc, Q = \pipe.id_pc).
+Adding SRST signal on $procdff$1392 ($dff) from module riscv_core (D = $procmux$1088_Y, Q = \pipe.id_instr, rval = 19).
+Adding EN signal on $auto$ff.cc:266:slice$1511 ($sdff) from module riscv_core (D = $flatten\if_unit.\imem.$memrd$\mem$rtl/memory.sv:10$401_DATA, Q = \pipe.id_instr).
+Adding SRST signal on $procdff$1393 ($dff) from module riscv_core (D = $flatten\id_unit.\regfile_inst.$ternary$rtl/regfile.sv:30$126_Y, Q = \pipe.ex_rs1_data, rval = 0).
+Adding SRST signal on $procdff$1394 ($dff) from module riscv_core (D = $flatten\id_unit.\regfile_inst.$ternary$rtl/regfile.sv:34$134_Y, Q = \pipe.ex_rs2_data, rval = 0).
+Adding SRST signal on $procdff$1395 ($dff) from module riscv_core (D = \id_unit.immediate_generator.imm, Q = \pipe.ex_imm, rval = 0).
+Adding SRST signal on $procdff$1396 ($dff) from module riscv_core (D = \pipe.id_instr [19:15], Q = \pipe.ex_rs1, rval = 5'00000).
+Adding SRST signal on $procdff$1397 ($dff) from module riscv_core (D = \pipe.id_instr [24:20], Q = \pipe.ex_rs2, rval = 5'00000).
+Adding SRST signal on $procdff$1398 ($dff) from module riscv_core (D = \pipe.id_instr [11:7], Q = \pipe.ex_rd, rval = 5'00000).
+Adding SRST signal on $procdff$1399 ($dff) from module riscv_core (D = \pipe.id_pc, Q = \pipe.ex_pc, rval = 0).
+Adding SRST signal on $procdff$1400 ($dff) from module riscv_core (D = \id_unit.control.alu_ctrl, Q = \pipe.ex_alu_ctrl, rval = 4'0000).
+Adding SRST signal on $procdff$1401 ($dff) from module riscv_core (D = \id_unit.control.alu_src, Q = \pipe.ex_alu_src, rval = 1'0).
+Adding SRST signal on $procdff$1402 ($dff) from module riscv_core (D = \id_unit.control.reg_write, Q = \pipe.ex_reg_write, rval = 1'0).
+Adding SRST signal on $procdff$1404 ($dff) from module riscv_core (D = \id_unit.control.mem_write, Q = \pipe.ex_mem_write, rval = 1'0).
+Adding SRST signal on $procdff$1406 ($dff) from module riscv_core (D = \id_unit.control.branch, Q = \pipe.ex_branch, rval = 1'0).
+Adding SRST signal on $procdff$1407 ($dff) from module riscv_core (D = \id_unit.control.branch_ne, Q = \pipe.ex_branch_ne, rval = 1'0).
+Adding SRST signal on $procdff$1408 ($dff) from module riscv_core (D = \pipe.ex_rd, Q = \pipe.mem_rd, rval = 5'00000).
+Adding SRST signal on $procdff$1409 ($dff) from module riscv_core (D = \pipe.ex_reg_write, Q = \pipe.mem_reg_write, rval = 1'0).
+Adding SRST signal on $procdff$1410 ($dff) from module riscv_core (D = \pipe.mem_rd, Q = \pipe.wb_rd, rval = 5'00000).
+Adding SRST signal on $procdff$1411 ($dff) from module riscv_core (D = \pipe.mem_reg_write, Q = \pipe.wb_reg_write, rval = 1'0).
+Adding SRST signal on $procdff$1412 ($dff) from module riscv_core (D = \ex_unit.alu_unit.result, Q = \pipe.mem_alu_result, rval = 0).
+Adding SRST signal on $procdff$1413 ($dff) from module riscv_core (D = \ex_unit.operand_b_reg, Q = \pipe.mem_store_data, rval = 0).
+Adding SRST signal on $procdff$1414 ($dff) from module riscv_core (D = \pipe.ex_mem_read, Q = \pipe.mem_mem_read, rval = 1'0).
+Adding SRST signal on $procdff$1415 ($dff) from module riscv_core (D = \pipe.ex_mem_write, Q = \pipe.mem_mem_write, rval = 1'0).
+Setting constant 0-bit at position 0 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 1 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 2 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 3 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 4 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 1-bit at position 5 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 6 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 7 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 8 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 9 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 10 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 11 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 12 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 13 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 14 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 15 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 16 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 17 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 18 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 19 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 20 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 21 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 22 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 23 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 24 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 25 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 26 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 27 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 28 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 29 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 30 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+Setting constant 0-bit at position 31 on $auto$ff.cc:266:slice$1506 ($dffe) from module riscv_core.
+
+18.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \riscv_core..
+Removed 56 unused cells and 987 unused wires.
+<suppressed ~69 debug messages>
+
+18.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module riscv_core.
+
+18.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+18.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \riscv_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~28 debug messages>
+
+18.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \riscv_core.
+Performed a total of 0 changes.
+
+18.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\riscv_core'.
+<suppressed ~33 debug messages>
+Removed a total of 11 cells.
+
+18.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$1405 ($dff) from module riscv_core (D = \id_unit.control.mem_read, Q = \pipe.ex_mem_to_reg, rval = 1'0).
+Adding EN signal on $auto$ff.cc:266:slice$1505 ($sdff) from module riscv_core (D = \if_unit.npc_unit.next_pc, Q = \if_unit.pc_unit.pc).
+Adding SRST signal on $auto$ff.cc:266:slice$1551 ($sdff) from module riscv_core (D = $flatten\id_unit.\control.$3\branch[0:0], Q = \pipe.ex_branch_ne, rval = 1'0).
+Adding SRST signal on $auto$ff.cc:266:slice$1548 ($sdff) from module riscv_core (D = $flatten\id_unit.\control.$2\branch[0:0], Q = \pipe.ex_branch, rval = 1'0).
+
+18.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \riscv_core..
+Removed 6 unused cells and 16 unused wires.
+<suppressed ~9 debug messages>
+
+18.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module riscv_core.
+
+18.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+18.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \riscv_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~27 debug messages>
+
+18.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \riscv_core.
+    New input vector for $reduce_or cell $auto$opt_dff.cc:254:combine_resets$1575: { $flatten\pipe.$logic_or$rtl/pipeline_registers.sv:141$961_Y $auto$rtlil.cc:2401:Not$1573 \reset }
+    New input vector for $reduce_or cell $auto$opt_dff.cc:254:combine_resets$1570: { $flatten\pipe.$logic_or$rtl/pipeline_registers.sv:141$961_Y $flatten\id_unit.\control.$eq$rtl/control_unit.sv:70$137_Y $auto$rtlil.cc:2401:Not$1568 \reset }
+  Optimizing cells in module \riscv_core.
+Performed a total of 2 changes.
+
+18.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\riscv_core'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+18.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+18.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \riscv_core..
+Removed 0 unused cells and 2 unused wires.
+<suppressed ~1 debug messages>
+
+18.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module riscv_core.
+
+18.23. Rerunning OPT passes. (Maybe there is more to do..)
+
+18.24. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \riscv_core..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~27 debug messages>
+
+18.25. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \riscv_core.
+Performed a total of 0 changes.
+
+18.26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\riscv_core'.
+Removed a total of 0 cells.
+
+18.27. Executing OPT_DFF pass (perform DFF optimizations).
+
+18.28. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \riscv_core..
+
+18.29. Executing OPT_EXPR pass (perform const folding).
+Optimizing module riscv_core.
+
+18.30. Finished OPT passes. (There is nothing left to do.)
+
+19. Executing CHECK pass (checking for obvious problems).
+Checking module riscv_core...
+Found and reported 0 problems.
+
+20. Printing statistics.
+
+=== riscv_core ===
+
+   Number of wires:                323
+   Number of wire bits:           3496
+   Number of public wires:         232
+   Number of public wire bits:    2795
+   Number of memories:               3
+   Number of memory bits:        17408
+   Number of processes:              0
+   Number of cells:                429
+     $add                            3
+     $and                            1
+     $eq                            27
+     $logic_and                     12
+     $logic_not                      7
+     $logic_or                       2
+     $lt                             1
+     $meminit_v2                   256
+     $memrd                          4
+     $memwr_v2                      34
+     $mux                           30
+     $not                            2
+     $or                             1
+     $pmux                           6
+     $reduce_bool                    3
+     $reduce_or                     10
+     $sdff                          25
+     $sdffe                          3
+     $sub                            1
+     $xor                            1
+
+End of script. Logfile hash: 96845e627c, CPU: user 0.46s system 0.01s, MEM: 19.42 MB peak
+Yosys 0.33 (git sha1 2584903a060)
+Time spent: 18% 15x read_verilog (0 sec), 17% 5x opt_merge (0 sec), ...
