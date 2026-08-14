@@ -1,0 +1,4 @@
+SiliconLite – 5-Stage Pipelined RISC-V CPU
+
+GitHub Project / Live Repository:
+https://github.com/Swaraaa303/SiliconLite-RISC-V-CPU
